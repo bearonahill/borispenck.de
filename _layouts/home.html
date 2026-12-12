@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% include sky.html hero=true %}
+<main id="main" class="wrap">
+  <section class="posts" id="beitraege" aria-labelledby="posts-heading">
+    <header class="section-head">
+      <p class="kicker">{{ site.home.posts_kicker }}</p>
+      <h2 class="display section-title" id="posts-heading">{{ site.home.posts_heading }}</h2>
+      <p class="lede">{{ site.home.posts_lede }}</p>
+    </header>
+
+    {% if site.posts.size == 0 %}
+      <p class="empty">Hier entsteht gerade etwas. Der erste Beitrag folgt bald.</p>
+    {% else %}
+    <ol class="post-list">
+      {% for post in site.posts %}
+      <li class="post-item{% if forloop.first %} post-item--featured{% endif %}">
+        <a class="post-card" href="{{ post.url | relative_url }}">
+          <p class="post-meta">
+            {% if forloop.first %}<span class="badge">Neu</span>{% endif %}
+            <time datetime="{{ post.date | date_to_xmlschema }}">{% include date.html date=post.date %}</time>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>{% include reading-time.html content=post.content %}</span>
+          </p>
+          <h3 class="post-title">{{ post.title }}</h3>
+          <p class="post-excerpt">{{ post.description | default: post.excerpt | strip_html | strip_newlines | truncate: 240 }}</p>
+          <span class="post-more">Weiterlesen <span aria-hidden="true">→</span></span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+</main>

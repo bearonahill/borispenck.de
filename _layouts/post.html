@@ -1,0 +1,39 @@
+---
+layout: default
+---
+{% include sky.html %}
+<main id="main" class="wrap">
+  <article class="article">
+    <header class="article-head">
+      <a class="back-link" href="{{ '/' | relative_url }}#beitraege"><span aria-hidden="true">←</span> Alle Beiträge</a>
+      <p class="kicker">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% include date.html date=page.date %}</time>
+        <span aria-hidden="true">·</span> {% include reading-time.html content=content %}
+      </p>
+      <h1 class="display article-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="lede article-lede">{{ page.description }}</p>{% endif %}
+      {% if page.tags.size > 0 %}
+      <ul class="tags" aria-label="Schlagworte">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+      {% endif %}
+    </header>
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <nav class="pager" aria-label="Weitere Beiträge">
+      {% if page.previous %}
+      <a class="pager-link pager-prev" href="{{ page.previous.url | relative_url }}">
+        <span class="kicker"><span aria-hidden="true">←</span> Älter</span>
+        <span class="pager-title">{{ page.previous.title }}</span>
+      </a>
+      {% else %}<span></span>{% endif %}
+      {% if page.next %}
+      <a class="pager-link pager-next" href="{{ page.next.url | relative_url }}">
+        <span class="kicker">Neuer <span aria-hidden="true">→</span></span>
+        <span class="pager-title">{{ page.next.title }}</span>
+      </a>
+      {% endif %}
+    </nav>
+  </article>
+</main>

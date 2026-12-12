@@ -1,0 +1,64 @@
+# ─────────────────────────────────────────────
+#  borispenck.de · Jekyll-Konfiguration
+# ─────────────────────────────────────────────
+title: Boris Penck
+tagline: Notizen über Software, Gestaltung und alles dazwischen.
+description: Persönliches Blog von Boris Penck über Software, Gestaltung und die kleinen Dinge, die gut funktionieren.
+author: Boris Penck
+location: Wiesbaden
+lang: de
+locale: de_DE
+
+url: "https://borispenck.de"
+baseurl: ""
+
+# Überschrift über der Beitragsliste auf der Startseite
+home:
+  kicker: Blog · Wiesbaden
+  posts_kicker: Beiträge
+  posts_heading: Neues vom Hang
+  posts_lede: Gedanken, Werkstattberichte und Fundstücke. Unregelmäßig, aber gerne ausführlich.
+
+# Angaben für Impressum und Datenschutz – BITTE PRÜFEN
+legal:
+  name: Boris Penck
+  street: Maulbeerweg 4
+  city: 65205 Wiesbaden
+  country: Deutschland
+  email: "E-MAIL-ADRESSE-EINTRAGEN"
+  updated: Dezember 2026
+
+# Ein Hügel weiter
+neighbour:
+  name: bearonahill
+  url: https://bearonahill.com
+
+permalink: /:year/:title/
+timezone: Europe/Berlin
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+feed:
+  path: feed.xml
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .github
+  - CNAME

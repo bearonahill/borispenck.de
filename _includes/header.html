@@ -1,0 +1,18 @@
+<header class="site-header">
+  <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }}, Startseite">
+    <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle class="brand-sun" cx="20.5" cy="11" r="5"/>
+      <path d="M2.5 26c6-7.5 12-8.5 17.5-4.5 3.6 2.6 6.4 2.2 9.5-1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="brand-name">{{ site.title | downcase | remove: " " }}</span>
+  </a>
+  <nav class="site-nav" aria-label="Hauptnavigation">
+    <a href="{{ '/' | relative_url }}#beitraege"{% if page.layout == 'post' %} aria-current="true"{% endif %}>Beiträge</a>
+    <a href="{{ '/impressum/' | relative_url }}"{% if page.url == '/impressum/' %} aria-current="page"{% endif %}>Impressum</a>
+    <a href="{{ '/datenschutz/' | relative_url }}"{% if page.url == '/datenschutz/' %} aria-current="page"{% endif %}>Datenschutz</a>
+    <button class="theme-toggle" type="button" aria-label="Farbschema wechseln">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z"/></svg>
+    </button>
+  </nav>
+</header>

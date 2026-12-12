@@ -1,0 +1,16 @@
+---
+layout: default
+---
+{% include sky.html %}
+<main id="main" class="wrap">
+  <article class="article">
+    <header class="article-head">
+      {% if page.kicker %}<p class="kicker">{{ page.kicker }}</p>{% endif %}
+      <h1 class="display article-title">{{ page.title }}</h1>
+      {% if page.description %}<p class="lede article-lede">{{ page.description }}</p>{% endif %}
+    </header>
+    <div class="prose">
+      {{ content }}
+    </div>
+  </article>
+</main>

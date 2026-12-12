@@ -1,0 +1,11 @@
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-note">© {{ site.time | date: "%Y" }} {{ site.author }}{% if site.location %} · Geschrieben in {{ site.location }}{% endif %}</p>
+    <nav class="footer-nav" aria-label="Rechtliches">
+      <a href="{{ '/impressum/' | relative_url }}">Impressum</a>
+      <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {% if site.neighbour %}<a href="{{ site.neighbour.url }}" rel="noopener">{{ site.neighbour.name }} ↗</a>{% endif %}
+    </nav>
+  </div>
+</footer>
