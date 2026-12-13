@@ -5,9 +5,13 @@ layout: default
 <main id="main" class="wrap">
   <section class="posts" id="beitraege" aria-labelledby="posts-heading">
     <header class="section-head">
+      {% if site.home.posts_heading %}
       <p class="kicker">{{ site.home.posts_kicker }}</p>
       <h2 class="display section-title" id="posts-heading">{{ site.home.posts_heading }}</h2>
-      <p class="lede">{{ site.home.posts_lede }}</p>
+      {% else %}
+      <h2 class="kicker" id="posts-heading">{{ site.home.posts_kicker }}</h2>
+      {% endif %}
+      {% if site.home.posts_lede %}<p class="lede">{{ site.home.posts_lede }}</p>{% endif %}
     </header>
 
     {% if site.posts.size == 0 %}

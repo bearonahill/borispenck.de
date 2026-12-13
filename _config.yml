@@ -16,8 +16,6 @@ baseurl: ""
 home:
   kicker: Blog · Wiesbaden
   posts_kicker: Beiträge
-  posts_heading: Neues vom Hang
-  posts_lede: Gedanken, Werkstattberichte und Fundstücke. Unregelmäßig, aber gerne ausführlich.
 
 # Angaben für Impressum und Datenschutz – BITTE PRÜFEN
 legal:
@@ -32,6 +30,9 @@ legal:
 neighbour:
   name: bearonahill
   url: https://bearonahill.com
+
+# Kein Standard-Theme von GitHub Pages – das Blog bringt sein eigenes Layout mit
+theme: null
 
 permalink: /:year/:title/
 timezone: Europe/Berlin

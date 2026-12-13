@@ -20,20 +20,30 @@ Bilder nach `assets/img/` legen und mit `![Beschreibung](/assets/img/datei.jpg)`
 
 ## Lokal ansehen
 
-Am einfachsten mit Docker (gleiche Umgebung wie GitHub Pages):
+Benötigt Ruby 3.3 (die Version, mit der auch GitHub Pages baut). Das Ruby von macOS (2.6) ist zu alt, Ruby 4 wird von `github-pages` noch nicht unterstützt.
+
+Einmalig einrichten:
 
 ```bash
-docker run --rm -it -p 4000:4000 -v "$PWD":/srv/jekyll jekyll/jekyll:3.8 jekyll serve --livereload
-```
-
-Oder mit einer aktuellen Ruby-Version (z. B. `brew install ruby`):
-
-```bash
+brew install ruby@3.3
+echo 'export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"' >> ~/.zshrc && exec zsh
+bundle config set --local path vendor/bundle
 bundle install
-bundle exec jekyll serve
 ```
 
-Danach unter http://localhost:4000 öffnen.
+Falls `bundle install` mit „You have to install development tools first“ abbricht, passen Compiler und SDK nicht zusammen. Dann mit dem SDK von Xcode installieren:
+
+```bash
+SDKROOT="$(ls -d /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX*.*.sdk | tail -1)" bundle install
+```
+
+Danach jedes Mal:
+
+```bash
+bundle exec jekyll serve --livereload
+```
+
+und http://localhost:4000 öffnen. Änderungen erscheinen beim Speichern automatisch im Browser.
 
 ## Veröffentlichen auf GitHub Pages
 
