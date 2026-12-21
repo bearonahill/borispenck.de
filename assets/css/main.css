@@ -300,9 +300,9 @@ a { color: inherit; }
 }
 
 .hero-title {
-  font-size: clamp(3.25rem, 10vw, 7.25rem);
-  letter-spacing: -.025em;
-  line-height: .98;
+  font-size: clamp(2.5rem, 6.5vw, 4.5rem);
+  letter-spacing: -.02em;
+  line-height: 1.02;
 }
 
 .hero-tagline {
